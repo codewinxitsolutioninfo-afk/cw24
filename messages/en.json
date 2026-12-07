@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Kendre's Eye & Dental Clinic | Eye and dental check-ups in {city}",
+    "description": "Eye examination and dental care clinic in {city}, Maharashtra. See services, doctor details, clinic hours and contact information."
+  },
+  "skip": "Skip to content",
+  "nav": { "services": "Services", "journey": "Your visit", "doctors": "Doctors", "contact": "Contact", "menu": "Menu" },
+  "hero": {
+    "eyebrow": "Eye & dental clinic · {city}",
+    "title1": "Clear vision.",
+    "title2": "Confident smile.",
+    "body": "One place for eye examinations and dental care, with the doctor explaining every finding in plain language.",
+    "call": "Call the clinic",
+    "directions": "Get directions",
+    "eyeLabel": "Eye care",
+    "dentalLabel": "Dental care",
+    "more": "See services"
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Services available at the clinic. Any treatment is advised only after examination by the doctor.",
+    "eye": { "title": "Eye care", "items": [
+      { "title": "Comprehensive eye examination", "desc": "Vision check, eye pressure measurement and examination of the front and back of the eye." },
+      { "title": "Refraction and spectacle prescription", "desc": "Measurement of refractive error (short or long sight, astigmatism) and a prescription for glasses." },
+      { "title": "Children's eye check-up", "desc": "Eye examination for children, including checks for vision problems at school age." },
+      { "title": "Cataract evaluation", "desc": "Examination and counselling to find out whether the lens needs treatment." },
+      { "title": "Diabetes and glaucoma screening", "desc": "Screening for eye changes linked to diabetes and for raised eye pressure." }
+    ] },
+    "dental": { "title": "Dental care", "items": [
+      { "title": "Check-up and scaling", "desc": "Examination of teeth and gums, and professional cleaning to remove plaque and tartar." },
+      { "title": "Fillings", "desc": "Restoration of teeth affected by cavities." },
+      { "title": "Root canal treatment", "desc": "Treatment of infected or deeply decayed tooth pulp to save the natural tooth where possible." },
+      { "title": "Extractions", "desc": "Removal of teeth that cannot be saved, including wisdom teeth, after examination." },
+      { "title": "Dentures, crowns and bridges", "desc": "Replacement or restoration of missing or damaged teeth." }
+    ] }
+  },
+  "journey": {
+    "title": "Your visit, step by step",
+    "steps": [
+      { "title": "Call or message", "desc": "Contact the clinic to confirm timings." },
+      { "title": "Registration", "desc": "Basic details are noted for your patient record." },
+      { "title": "Examination", "desc": "The doctor examines you and explains the findings." },
+      { "title": "Advice", "desc": "Options are explained so you can decide with confidence." }
+    ]
+  },
+  "doctors": {
+    "title": "Our doctors",
+    "intro": "Qualifications and registration details are displayed as required.",
+    "eye": "Eye doctor", "dental": "Dentist", "reg": "Registration no."
+  },
+  "visit": {
+    "title": "Visit the clinic",
+    "address": "Address", "hours": "Clinic hours", "closed": "Closed",
+    "call": "Call", "whatsapp": "WhatsApp", "directions": "Open in Google Maps",
+    "days": { "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday" }
+  },
+  "float": {
+    "call": "Call the clinic", "whatsapp": "Chat on WhatsApp", "map": "Open location in Google Maps",
+    "whatsappText": "Hello, I would like to know the clinic timings."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "disclaimer": "The information on this website is for general awareness only. It is not an advertisement or an invitation to seek treatment and does not replace a consultation with a doctor. Please consult a qualified doctor for advice on your condition. In an emergency, go to the nearest hospital."
+  }
+}
