@@ -1,79 +1,164 @@
-
 @import "tailwindcss";
 
 @theme {
-  /* Brand Colors */
-  --color-navy: #0b1f4b;
-  --color-navy-soft: #1b3470;
-  --color-gold: #b8860b;
-  --color-gold-deep: #84600a;
-  --color-gold-light: #e6ce86;
-  --color-ivory: #faf8f3;
-  --color-sand: #f0ebde;
-  --color-ink: #223049;
+  --color-navy-950: #050d24;
+  --color-navy-900: #0a1a3f;
+  --color-navy-800: #0f2557;
+  --color-navy-700: #163273;
+  --color-navy-600: #1e40af;
+  --color-gold-50: #fdf8ea;
+  --color-gold-100: #faefcc;
+  --color-gold-200: #f3dc94;
+  --color-gold-300: #ebc75c;
+  --color-gold-400: #e0b23a;
+  --color-gold-500: #c9971c;
+  --color-gold-600: #a77913;
+  --color-cream: #fbf8f1;
+  --color-iris: #1d6fe0;
 
-  /* Typography */
-  --font-display: var(--font-fraunces), var(--font-deva), Georgia, serif;
-  --font-sans: var(--font-jakarta), var(--font-deva), system-ui, sans-serif;
+  --font-sans: var(--nf-jakarta), var(--nf-deva), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--nf-playfair), var(--nf-deva), Georgia, serif;
+  --font-deva: var(--nf-deva), sans-serif;
+
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-spin-slower: spin 48s linear infinite;
+  --animate-spin-reverse: spin-rev 36s linear infinite;
+  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+
+  @keyframes spin-rev {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-120%) skewX(-20deg);
+    }
+    60%,
+    100% {
+      transform: translateX(220%) skewX(-20deg);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.9);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
 }
 
-/* Global Styles */
+:root {
+  color-scheme: light;
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--color-ivory);
-  color: var(--color-ink);
+  background: var(--color-cream);
+  color: var(--color-navy-900);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Accessibility */
-:focus-visible {
-  outline: 3px solid var(--color-gold);
-  outline-offset: 3px;
+/* Marathi text reads better slightly larger and with more line height */
+html[data-lang="mr"] body {
+  line-height: 1.7;
+}
+html[data-lang="mr"] .font-display {
+  font-family: var(--nf-deva), var(--nf-playfair), serif;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
-/* Ring Pulse Animation */
-@keyframes ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-
-  100% {
-    transform: scale(1.7);
-    opacity: 0;
-  }
+::selection {
+  background: var(--color-gold-300);
+  color: var(--color-navy-950);
 }
 
-.ring-pulse {
-  position: relative;
-  isolation: isolate;
+@utility text-gold-gradient {
+  background: linear-gradient(100deg, #a77913 0%, #ebc75c 35%, #fff1c1 50%, #e0b23a 65%, #a77913 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.ring-pulse::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: inherit;
-  z-index: -1;
-  animation: ring 2.4s ease-out infinite;
-  pointer-events: none;
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Reduced Motion Accessibility */
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(10 26 63 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 26 63 / 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+
+@utility glass-light {
+  background: rgb(255 255 255 / 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(10 26 63 / 0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* keyframes used by inline styles (orbit) */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Letter-spacing breaks Devanagari conjuncts */
+html[data-lang="mr"] [class*="tracking-"] {
+  letter-spacing: 0 !important;
+  text-transform: none;
 }
