@@ -34,6 +34,9 @@ const rotating = [
   { en: "your family", mr: "तुमच्या कुटुंबाची" },
 ];
 
+// Server and browser can differ in the last digits of sin/cos, which breaks hydration.
+const round = (n: number) => Math.round(n * 100) / 100;
+
 function Orbit({ items, radius, duration, reverse, kind }: { items: { title: { en: string; mr: string } }[]; radius: number; duration: number; reverse?: boolean; kind: "eye" | "dental" }) {
   const { t } = useLang();
   return (
@@ -54,7 +57,7 @@ function Orbit({ items, radius, duration, reverse, kind }: { items: { title: { e
           <div
             key={i}
             className="absolute -translate-x-1/2 -translate-y-1/2"
-            style={{ left: `${50 + radius * Math.cos(a)}%`, top: `${50 + radius * Math.sin(a)}%` }}
+            style={{ left: `${round(50 + radius * Math.cos(a))}%`, top: `${round(50 + radius * Math.sin(a))}%` }}
           >
             <div style={{ animation: `${reverse ? "spin" : "spin-rev"} ${duration}s linear infinite` }}>
               <span

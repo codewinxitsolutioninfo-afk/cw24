@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
+// Server and browser can differ in the last digits of sin/cos, which breaks hydration.
+const round = (n: number) => Math.round(n * 100) / 100;
+
 /** A living iris: fibres rotate slowly and the pupil follows the visitor's cursor. */
 export function TrackingIris({ size = 260, className = "" }: { size?: number; className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -59,10 +62,10 @@ export function TrackingIris({ size = 260, className = "" }: { size?: number; cl
             {fibres.map((a) => (
               <line
                 key={a}
-                x1={Math.cos((a * Math.PI) / 180) * 18}
-                y1={Math.sin((a * Math.PI) / 180) * 18}
-                x2={Math.cos((a * Math.PI) / 180) * (48 + (a % 15 === 0 ? 8 : 0))}
-                y2={Math.sin((a * Math.PI) / 180) * (48 + (a % 15 === 0 ? 8 : 0))}
+                x1={round(Math.cos((a * Math.PI) / 180) * 18)}
+                y1={round(Math.sin((a * Math.PI) / 180) * 18)}
+                x2={round(Math.cos((a * Math.PI) / 180) * (48 + (a % 15 === 0 ? 8 : 0)))}
+                y2={round(Math.sin((a * Math.PI) / 180) * (48 + (a % 15 === 0 ? 8 : 0)))}
                 stroke="#bfe3ff"
                 strokeOpacity={a % 10 === 0 ? 0.55 : 0.25}
                 strokeWidth="1"
