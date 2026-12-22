@@ -37,7 +37,10 @@ const rotating = [
 function Orbit({ items, radius, duration, reverse, kind }: { items: { title: { en: string; mr: string } }[]; radius: number; duration: number; reverse?: boolean; kind: "eye" | "dental" }) {
   const { t } = useLang();
   return (
+    // Remount the whole ring when the number of labels changes, so every label's
+    // counter-spin starts together with the ring and the text stays level.
     <div
+      key={items.length}
       className="absolute inset-0"
       style={{ animation: `${reverse ? "spin-rev" : "spin"} ${duration}s linear infinite` }}
     >
