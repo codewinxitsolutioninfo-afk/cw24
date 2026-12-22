@@ -15,12 +15,15 @@ const eyeChips = [
   { title: { en: "Contact Lenses", mr: "कॉन्टॅक्ट लेन्स" } },
   { title: { en: "Computerised Eye Test", mr: "कॉम्प्युटर नेत्र तपासणी" } },
 ];
+// Ring order alternates long and short names so neighbours stay clear of each other on phones.
 const dentalChips = [
   { title: { en: "Root Canal", mr: "रूट कॅनल" } },
-  { title: { en: "Implants", mr: "इम्प्लांट" } },
-  { title: { en: "Braces", mr: "ब्रेसेस" } },
-  { title: { en: "Zirconia & E-Max", mr: "झिरकोनिया व E-Max" } },
   { title: { en: "Kids' Dentistry", mr: "लहान मुलांचे दंतोपचार" } },
+  { title: { en: "Aligners", mr: "अलाइनर्स" } },
+  { title: { en: "Zirconia & E-Max", mr: "झिरकोनिया व E-Max" } },
+  { title: { en: "Braces", mr: "ब्रेसेस" } },
+  { title: { en: "Smile Designing", mr: "स्माईल डिझायनिंग" } },
+  { title: { en: "Implants", mr: "इम्प्लांट" } },
   { title: { en: "Teeth Cleaning", mr: "दात स्वच्छता" } },
   { title: { en: "Dentures", mr: "कवळी" } },
 ];
@@ -52,7 +55,7 @@ function Orbit({ items, radius, duration, reverse, kind }: { items: { title: { e
           >
             <div style={{ animation: `${reverse ? "spin" : "spin-rev"} ${duration}s linear infinite` }}>
               <span
-                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-1 text-[9px] sm:px-3 sm:py-1.5 sm:text-[11px] font-medium shadow-lg backdrop-blur ${
+                className={`inline-flex items-center gap-1 sm:gap-1.5 whitespace-nowrap rounded-full px-1.5 py-1 text-[9px] sm:px-3 sm:py-1.5 sm:text-[11px] font-medium shadow-lg backdrop-blur ${
                   kind === "eye" ? "bg-navy-800/80 text-white ring-1 ring-iris/40" : "bg-white/90 text-navy-900 ring-1 ring-gold-400/50"
                 }`}
                 style={{ display: "inline-flex" }}
