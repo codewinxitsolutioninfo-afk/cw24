@@ -6,8 +6,29 @@ import { useEffect, useState } from "react";
 import { MapPin, Phone, Clock, ArrowUpRight } from "lucide-react";
 import { clinics, navLinks, site, telHref } from "@/lib/site";
 import { eyeServices } from "@/content/eye";
-import { dentalServices } from "@/content/dental";
 import { useLang } from "@/lib/i18n";
+
+// Footer-only contact details. The rest of the site reads these from "@/lib/site".
+const footerAddress = {
+  en: "Near Kamdar Petrol Pump, Signal Camp Main Road, Gandhi Chauk, Latur",
+  mr: "कामदार पेट्रोल पंपाजवळ, सिग्नल कॅम्प मेन रोड, गांधी चौक, लातूर",
+};
+const footerEyeMobile = "9404597240";
+// Footer-only dental list. Each entry links to its section on the dental page, or to the page itself.
+const footerDentalServices = [
+  { href: "/dental-care#root-canal", label: { en: "Root Canal with Rotary Instruments", mr: "रोटरी इन्स्ट्रुमेंट्सद्वारे रूट कॅनल" } },
+  { href: "/dental-care#dentures", label: { en: "Dentures", mr: "कवळी" } },
+  { href: "/dental-care#crowns", label: { en: "Removable & Fixed Teeth and Crowns", mr: "काढघालीचे व फिक्स दात आणि कॅप" } },
+  { href: "/dental-care#implants", label: { en: "Implants", mr: "इम्प्लांट" } },
+  { href: "/dental-care#fillings", label: { en: "Tooth-Coloured Composite Fillings", mr: "दाताच्या रंगाचे कंपोझिट फिलिंग" } },
+  { href: "/dental-care#gap-closure", label: { en: "Front Teeth Gap Closure (Diastema)", mr: "समोरील दातांमधील फटी भरणे (डायस्टेमा)" } },
+  { href: "/dental-care", label: { en: "Smile Designing", mr: "स्माईल डिझायनिंग" } },
+  { href: "/dental-care#cleaning", label: { en: "Teeth Cleaning", mr: "दात स्वच्छ करणे" } },
+  { href: "/dental-care#bleaching", label: { en: "Teeth Bleaching (Whitening)", mr: "दात पांढरे करणे (ब्लीचिंग)" } },
+  { href: "/dental-care#braces", label: { en: "Fixed Orthodontic Treatment (Aligners & Braces)", mr: "फिक्स ऑर्थोडोंटिक उपचार (अलाइनर्स व ब्रेसेस)" } },
+  { href: "/dental-care", label: { en: "Tooth Extraction", mr: "दात काढणे" } },
+  { href: "/dental-care#impacted-tooth", label: { en: "Surgical Removal of Wisdom Tooth", mr: "शस्त्रक्रियेद्वारे अक्कलदाढ काढणे" } },
+];
 
 export default function Footer() {
   const { t } = useLang();
@@ -37,7 +58,7 @@ export default function Footer() {
             <div className="mt-6 space-y-3 text-sm">
               <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-gold-300">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                {t(site.address.full)}
+                {t(footerAddress)}
               </a>
               <p className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
@@ -84,8 +105,8 @@ export default function Footer() {
               <a href={telHref(clinics.eye.landline)} className="flex items-center gap-2 hover:text-gold-300">
                 <Phone className="h-3.5 w-3.5 text-gold-400" /> {clinics.eye.landline}
               </a>
-              <a href={telHref(clinics.eye.mobile)} className="flex items-center gap-2 hover:text-gold-300">
-                <Phone className="h-3.5 w-3.5 text-gold-400" /> {clinics.eye.mobile}
+              <a href={telHref(footerEyeMobile)} className="flex items-center gap-2 hover:text-gold-300">
+                <Phone className="h-3.5 w-3.5 text-gold-400" /> {footerEyeMobile}
               </a>
             </div>
           </div>
@@ -93,10 +114,10 @@ export default function Footer() {
           <div className="lg:col-span-3">
             <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">{t(clinics.dental.name)}</h3>
             <ul className="space-y-2 text-sm">
-              {dentalServices.slice(0, 6).map((s) => (
-                <li key={s.id}>
-                  <Link href={`/dental-care#${s.id}`} className="hover:text-gold-300">
-                    {t(s.title)}
+              {footerDentalServices.map((s) => (
+                <li key={s.label.en}>
+                  <Link href={s.href} className="hover:text-gold-300">
+                    {t(s.label)}
                   </Link>
                 </li>
               ))}

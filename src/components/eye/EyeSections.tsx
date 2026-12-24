@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Glasses, Pill, Siren, Sparkles } from "lucide-react";
-import { eyeFaqs, eyeHotspots, eyeServices, symptomNavigator } from "@/content/eye";
+import { ArrowRight, ChevronDown, Glasses, Pill, Siren, Sparkles } from "lucide-react";
+import { eyeFaqs, eyeFaqTopics, eyeHotspots, eyeServices, symptomNavigator } from "@/content/eye";
 import { useLang } from "@/lib/i18n";
-import { Faq, Reveal, SectionHeading } from "@/components/ui/primitives";
+import { Reveal, SectionHeading } from "@/components/ui/primitives";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import ServiceExplorer from "@/components/ui/ServiceExplorer";
 
 /* Interactive cross-section of the eye */
@@ -19,6 +20,7 @@ export function EyeMap() {
   return (
     <section className="relative overflow-hidden bg-white px-4 py-24 sm:px-6">
       <div aria-hidden className="absolute inset-0 bg-grid-dark opacity-50" />
+      <FloatingIcons kind="eye" />
       <div className="relative mx-auto max-w-7xl">
         <SectionHeading
           eyebrow={{ en: "Explore the eye", mr: "डोळा जाणून घ्या" }}
@@ -165,8 +167,9 @@ export function EyeMap() {
 
 export function EyeServicesSection() {
   return (
-    <section className="px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative px-4 py-24 sm:px-6">
+      <FloatingIcons kind="eye" />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeading
           eyebrow={{ en: "Available facilities", mr: "उपलब्ध सुविधा" }}
           title={{ en: "Eye services at Tejal Netralaya", mr: "तेजल नेत्रालयातील नेत्र सेवा" }}
@@ -188,6 +191,7 @@ export function SymptomNavigator() {
     <section className="relative overflow-hidden bg-navy-950 px-4 py-24 text-white sm:px-6">
       <div aria-hidden className="absolute inset-0 bg-grid" />
       <div aria-hidden className="absolute right-0 top-0 h-96 w-96 rounded-full bg-iris/30 blur-3xl" />
+      <FloatingIcons kind="eye" dark />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           dark
@@ -299,13 +303,123 @@ export function OpticalMedical() {
   );
 }
 
+/* FAQ grouped into topic dropdowns; each topic opens to its questions, each question to its answer */
+function EyeFaqDropdowns() {
+  const { t } = useLang();
+  const uid = useId();
+  // Each dropdown opens on its own, so opening one never closes another above it and shifts the page
+  const [open, setOpen] = useState<string[]>([eyeFaqTopics[0].id]);
+  const toggle = (key: string) => setOpen((keys) => (keys.includes(key) ? keys.filter((k) => k !== key) : [...keys, key]));
+
+  return (
+    <div className="space-y-4">
+      {eyeFaqTopics.map((topic) => {
+        const items = eyeFaqs.filter((f) => f.topic === topic.id);
+        const topicOpen = open.includes(topic.id);
+        const topicPanel = `${uid}-${topic.id}`;
+        return (
+          <div
+            key={topic.id}
+            className={`overflow-hidden rounded-3xl bg-white ring-1 transition duration-300 ${
+              topicOpen
+                ? "shadow-[0_20px_60px_-30px_rgba(10,26,63,0.35)] ring-gold-400/60"
+                : "ring-navy-900/10 hover:ring-gold-400/60"
+            }`}
+          >
+            <h3>
+              <button
+                type="button"
+                onClick={() => toggle(topic.id)}
+                aria-expanded={topicOpen}
+                aria-controls={topicPanel}
+                className="flex w-full items-center gap-4 p-4 text-left sm:px-6 sm:py-5"
+              >
+                <span
+                  className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition ${
+                    topicOpen ? "bg-navy-900 text-gold-300" : "bg-gold-100 text-gold-600"
+                  }`}
+                >
+                  <topic.icon className="h-6 w-6" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-bold leading-snug text-navy-900">{t(topic.title)}</span>
+                  <span className="mt-0.5 block text-sm text-navy-900/60">
+                    {t({ en: `${items.length} questions`, mr: `${items.length.toLocaleString("mr-IN-u-nu-deva")} प्रश्न` })}
+                  </span>
+                </span>
+                <span
+                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full transition ${
+                    topicOpen ? "rotate-180 bg-gold-400 text-navy-950" : "bg-navy-900/5 text-navy-900"
+                  }`}
+                >
+                  <ChevronDown className="h-4 w-4" />
+                </span>
+              </button>
+            </h3>
+            <div id={topicPanel}>
+              <AnimatePresence initial={false}>
+                {topicOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <ul className="mx-4 mb-4 divide-y divide-navy-900/10 rounded-2xl bg-cream px-4 sm:mx-6 sm:mb-6 sm:px-5">
+                      {items.map((f, i) => {
+                        const questionOpen = open.includes(f.q.en);
+                        const answerPanel = `${topicPanel}-${i}`;
+                        return (
+                          <li key={f.q.en}>
+                            <button
+                              type="button"
+                              onClick={() => toggle(f.q.en)}
+                              aria-expanded={questionOpen}
+                              aria-controls={answerPanel}
+                              className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                            >
+                              <span className="font-semibold text-navy-900">{t(f.q)}</span>
+                              <ChevronDown
+                                className={`h-5 w-5 shrink-0 text-gold-600 transition ${questionOpen ? "rotate-180" : ""}`}
+                              />
+                            </button>
+                            <div id={answerPanel}>
+                              <AnimatePresence initial={false}>
+                                {questionOpen && (
+                                  <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    className="overflow-hidden"
+                                  >
+                                    <p className="pb-5 text-navy-900/70">{t(f.a)}</p>
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function EyeFaq() {
   const { t } = useLang();
   return (
-    <section className="px-4 pb-8 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+    <section className="relative px-4 pb-8 pt-10 sm:px-6">
+      <FloatingIcons kind="eye" />
+      <div className="relative mx-auto max-w-3xl">
         <SectionHeading eyebrow={{ en: "Eye care FAQ", mr: "नेत्र उपचार प्रश्न" }} title={{ en: "Common questions", mr: "नेहमीचे प्रश्न" }} />
-        <Faq items={eyeFaqs} />
+        <EyeFaqDropdowns />
         <p className="mt-6 text-center text-sm text-navy-900/50">
           <Link href="/patient-guide" className="underline-offset-2 hover:underline">
             {t({ en: "Read the patient guide →", mr: "रुग्ण मार्गदर्शक वाचा →" })}

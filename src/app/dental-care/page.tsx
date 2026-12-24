@@ -8,6 +8,7 @@ import {
   OralCancerCheck,
   RctStepper,
 } from "@/components/dental/DentalSections";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import JsonLd from "@/components/ui/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 import { dentalFaqs } from "@/content/dental";
@@ -25,6 +26,7 @@ export default function DentalCarePage() {
     <>
       <JsonLd data={[breadcrumbJsonLd([{ name: "Dental Care", path: "/dental-care" }]), faqJsonLd(dentalFaqs)]} />
       <PageHero
+        backdrop={<FloatingIcons kind="tooth" layout="hero" dark />}
         crumb={{ en: "Dental Care", mr: "दंत उपचार" }}
         eyebrow={{ en: "Multispeciality Dental Clinic · Dr. Meenakshi Kendre", mr: "मल्टिस्पेशालिटी डेंटल क्लिनिक · डॉ. मीनाक्षी केंद्रे" }}
         title={{ en: "Care that helps you smile with confidence", mr: "आत्मविश्वासाने हसण्यासाठी काळजी" }}

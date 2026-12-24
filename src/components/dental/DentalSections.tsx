@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Pause, Phone, Play, ShieldAlert } from "lucide-react";
@@ -7,14 +8,24 @@ import { crownMaterials, dentalCategories, dentalFaqs, dentalServices, oralCance
 import { clinics, telHref } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 import { Faq, Reveal, SectionHeading } from "@/components/ui/primitives";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import ServiceExplorer from "@/components/ui/ServiceExplorer";
-import { SparkleTooth } from "@/components/ui/Illustrations";
 
 export function DentalHeroVisual() {
   const { t } = useLang();
   return (
     <div className="relative rounded-[2rem] glass p-8 text-center">
-      <SparkleTooth size={220} className="mx-auto" />
+      <div className="relative mx-auto h-60 w-60 overflow-hidden rounded-3xl bg-white">
+        {/* scaled up to trim the white margin around the artwork */}
+        <Image
+          src="/images/teeth%20implant.jpeg"
+          alt=""
+          fill
+          sizes="320px"
+          loading="eager"
+          className="scale-[1.3] object-cover"
+        />
+      </div>
       <p className="mt-4 font-display text-xl font-bold">{t(clinics.dental.doctor)}</p>
       <p className="text-sm text-white/60">{t(clinics.dental.role)}</p>
       <a
@@ -29,8 +40,9 @@ export function DentalHeroVisual() {
 
 export function DentalServicesSection() {
   return (
-    <section className="px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-7xl">
+    <section className="relative px-4 py-24 sm:px-6">
+      <FloatingIcons kind="tooth" />
+      <div className="relative mx-auto max-w-7xl">
         <SectionHeading
           eyebrow={{ en: "Available facilities", mr: "उपलब्ध सुविधा" }}
           title={{ en: "Complete dental care, organised by need", mr: "गरजेनुसार संपूर्ण दंत उपचार" }}
@@ -85,6 +97,7 @@ export function CrownComparator() {
     <section className="relative overflow-hidden bg-navy-950 px-4 py-24 text-white sm:px-6">
       <div aria-hidden className="absolute inset-0 bg-grid" />
       <div aria-hidden className="absolute -left-20 bottom-0 h-96 w-96 rounded-full bg-gold-500/20 blur-3xl" />
+      <FloatingIcons kind="tooth" dark />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           dark
@@ -156,6 +169,10 @@ export function CrownComparator() {
   );
 }
 
+/** Pulp chamber with a canal down the centre of each root (x = 76 and x = 124). */
+const CANAL_PATH =
+  "M66 72 Q100 60 134 72 L131 108 Q130 118 129 132 L126 228 L122 228 L119 132 Q118 122 108 122 L92 122 Q82 122 81 132 L78 228 L74 228 L71 132 Q70 118 69 108Z";
+
 export function RctStepper() {
   const { t } = useLang();
   const [step, setStep] = useState(0);
@@ -167,10 +184,12 @@ export function RctStepper() {
   }, [playing]);
 
   const fill = (step + 1) / rctSteps.length;
+  const filing = step === 2 || step === 3;
 
   return (
-    <section className="px-4 py-24 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative px-4 py-24 sm:px-6">
+      <FloatingIcons kind="tooth" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           eyebrow={{ en: "Rotary root canal", mr: "रोटरी रूट कॅनल" }}
           title={{ en: "How a root canal works, step by step", mr: "रूट कॅनल कसे होते, टप्प्याटप्प्याने" }}
@@ -184,19 +203,23 @@ export function RctStepper() {
                 stroke="#0a1a3f"
                 strokeWidth="5"
               />
-              {/* pulp chamber + canals */}
-              <path d="M80 70 Q100 60 120 70 L118 110 L112 225 L108 225 L104 120 L96 120 L92 225 L88 225 L82 110Z" fill="#fde2e4" />
+              {/* pulp chamber + one canal down the middle of each root */}
+              <path d={CANAL_PATH} fill="#fde2e4" />
               <motion.path
-                d="M80 70 Q100 60 120 70 L118 110 L112 225 L108 225 L104 120 L96 120 L92 225 L88 225 L82 110Z"
+                d={CANAL_PATH}
                 fill="#c9971c"
-                style={{ transformOrigin: "100px 60px" }}
+                style={{ originY: 0 }}
                 animate={{ scaleY: step >= 4 ? 1 : 0, opacity: step >= 4 ? 1 : 0 }}
                 transition={{ duration: 0.8 }}
               />
-              {/* rotary file */}
-              <motion.g animate={{ y: step === 2 || step === 3 ? 60 : -40, opacity: step === 2 || step === 3 ? 1 : 0 }} transition={{ duration: 0.8 }}>
-                <rect x="97" y="-20" width="6" height="110" fill="#78716c" />
-                <rect x="90" y="-40" width="20" height="24" rx="4" fill="#0a1a3f" />
+              {/* rotary file, sliding straight down the centre of the left canal (x = 76) */}
+              <motion.g
+                initial={false}
+                animate={{ y: filing ? 0 : -110, opacity: filing ? 1 : 0 }}
+                transition={{ duration: 0.8 }}
+              >
+                <path d="M73.5 20 L78.5 20 L77 222 L75 222Z" fill="#78716c" />
+                <rect x="68" y="2" width="16" height="22" rx="4" fill="#0a1a3f" />
               </motion.g>
               {/* crown cap */}
               <motion.path
@@ -318,8 +341,9 @@ export function OralCancerCheck() {
 
 export function DentalFaq() {
   return (
-    <section className="px-4 pb-8 sm:px-6">
-      <div className="mx-auto max-w-3xl">
+    <section className="relative px-4 pb-8 pt-10 sm:px-6">
+      <FloatingIcons kind="tooth" />
+      <div className="relative mx-auto max-w-3xl">
         <SectionHeading eyebrow={{ en: "Dental FAQ", mr: "दंत उपचार प्रश्न" }} title={{ en: "Common questions", mr: "नेहमीचे प्रश्न" }} />
         <Faq items={dentalFaqs} />
       </div>

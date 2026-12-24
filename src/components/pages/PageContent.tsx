@@ -51,6 +51,7 @@ export function DoctorsContent() {
           </p>
         </div>
       </section>
+      <HelpingHands />
       <section className="bg-white px-4 py-24 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <SectionHeading eyebrow={{ en: "How we work", mr: "आमची कार्यपद्धती" }} title={{ en: "What you can expect from us", mr: "तुम्ही आमच्याकडून काय अपेक्षा करू शकता" }} />
@@ -407,6 +408,66 @@ export function LegalContent({ sections }: { sections: { h: L; p: L }[] }) {
             </div>
           </Reveal>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------- Helping Hands ---------------------------- */
+/**
+ * EDIT THE NAMES HERE.
+ * One line per person: name and role, each in English (en) and Marathi (mr).
+ * To add a person, copy a line. To remove a person, delete the line.
+ */
+const people: { name: L; role: L }[] = [
+  { name: { en: "Dr. Anteshwari Bokade", mr: "डॉ. अंतेश्वरी बोकडे" }, role: { en: "BDS, Dental Surgeon", mr: "बीडीएस, दंत चिकित्सक" } },
+  { name: { en: "Ganesh Waghmode", mr: "गणेश वाघमोडे" }, role: { en: "Receptionist, Dental Clinic", mr: "रिसेप्शनिस्ट, दंत चिकित्सालय" } },
+  { name: { en: "Priyanka Waghmare", mr: "प्रियंका वाघमारे" }, role: { en: "Receptionist, Eye Clinic", mr: "रिसेप्शनिस्ट, नेत्रालय" } },
+  { name: { en: "Gaurav Dhaygude", mr: "गौरव धायगुडे" }, role: { en: "Optical Shop In-charge", mr: "ऑप्टिकल शॉप इन-चार्ज" } },
+];
+
+const initials = (name: string) =>
+  name
+    .replace(/^Dr\.?\s+/i, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0].toUpperCase())
+    .join("");
+
+export function HelpingHands() {
+  const { t } = useLang();
+  return (
+    <section id="helping-hands" className="relative scroll-mt-20 overflow-hidden bg-navy-950 px-4 py-24 text-white sm:px-6">
+      <div aria-hidden className="absolute inset-0 bg-grid" />
+      <div aria-hidden className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold-400/20 blur-3xl" />
+      <div className="relative mx-auto max-w-4xl">
+        <SectionHeading
+          dark
+          eyebrow={{ en: "Our team", mr: "आमची टीम" }}
+          title={{ en: "Our Helping Hands", mr: "आमचे मदतीचे हात" }}
+          subtitle={{
+            en: "The people who work alongside our doctors to look after you at every visit.",
+            mr: "आमच्या डॉक्टरांसोबत काम करत प्रत्येक भेटीत तुमची काळजी घेणारी माणसे.",
+          }}
+        />
+        <ul className="flex flex-wrap justify-center gap-4">
+          {people.map((person, i) => (
+            <li key={i} className="w-full sm:w-[calc(50%-0.5rem)]">
+              <Reveal delay={(i % 2) * 0.08} className="h-full">
+                <div className="flex h-full items-center gap-4 rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 transition hover:-translate-y-1 hover:ring-gold-400/60">
+                  <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gold-300 to-gold-500 font-display text-lg font-bold text-navy-950">
+                    {initials(person.name.en)}
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="break-words font-display text-lg font-bold">{t(person.name)}</h3>
+                    <p className="mt-0.5 text-sm text-white/70">{t(person.role)}</p>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Aperture, CircleDot, Crosshair, Droplets, Glasses, ScanEye, ShieldPlus, Focus, Snowflake } from "lucide-react";
+import { Aperture, CircleDot, Crosshair, Droplets, Glasses, ScanEye, ShieldPlus, Focus, Siren, Snowflake } from "lucide-react";
 import type { L } from "@/lib/site";
 
 export type Service = {
@@ -250,8 +250,19 @@ export const symptomNavigator: { symptom: L; services: string[] }[] = [
   { symptom: { en: "Headache / strain", mr: "डोकेदुखी / ताण" }, services: ["computerised-eye-testing"] },
 ];
 
-export const eyeFaqs: { q: L; a: L }[] = [
+export type EyeFaqTopic = "checkups" | "cataract" | "conditions" | "urgent";
+
+/** Topic dropdowns in the FAQ, in display order. Each question below picks its topic. */
+export const eyeFaqTopics: { id: EyeFaqTopic; icon: LucideIcon; title: L }[] = [
+  { id: "checkups", icon: ScanEye, title: { en: "Eye check-ups & lenses", mr: "डोळ्यांची तपासणी व लेन्स" } },
+  { id: "cataract", icon: Aperture, title: { en: "Cataract surgery", mr: "मोतीबिंदू शस्त्रक्रिया" } },
+  { id: "conditions", icon: Focus, title: { en: "Common eye conditions", mr: "डोळ्यांच्या सामान्य समस्या" } },
+  { id: "urgent", icon: Siren, title: { en: "Urgent eye problems", mr: "डोळ्यांच्या तातडीच्या समस्या" } },
+];
+
+export const eyeFaqs: { topic: EyeFaqTopic; q: L; a: L }[] = [
   {
+    topic: "checkups",
     q: { en: "How long does a routine eye check take?", mr: "नियमित डोळे तपासणीला किती वेळ लागतो?" },
     a: {
       en: "A basic check usually takes a short while. If dilating drops are needed for a retina examination, plan for extra time and avoid driving immediately afterwards, as vision may be blurry for a few hours.",
@@ -259,6 +270,7 @@ export const eyeFaqs: { q: L; a: L }[] = [
     },
   },
   {
+    topic: "cataract",
     q: { en: "When should cataract surgery be done?", mr: "मोतीबिंदूची शस्त्रक्रिया केव्हा करावी?" },
     a: {
       en: "The timing depends on how much the cataract affects your daily activities and on the examination findings. The doctor will discuss this with you after a full assessment.",
@@ -266,6 +278,7 @@ export const eyeFaqs: { q: L; a: L }[] = [
     },
   },
   {
+    topic: "conditions",
     q: { en: "Can children have squint treated?", mr: "लहान मुलांच्या तिरळेपणावर उपचार होऊ शकतात का?" },
     a: {
       en: "Yes. Children with a visible eye turn should be examined early, because timely management helps the developing visual system.",
@@ -273,10 +286,75 @@ export const eyeFaqs: { q: L; a: L }[] = [
     },
   },
   {
+    topic: "urgent",
     q: { en: "What should I do if a chemical splashes in my eye?", mr: "डोळ्यात रसायन उडाल्यास काय करावे?" },
     a: {
       en: "Rinse the eye with plenty of clean running water for several minutes, do not rub it, and come to the clinic or the nearest emergency service immediately.",
       mr: "भरपूर स्वच्छ वाहत्या पाण्याने काही मिनिटे डोळा धुवा, चोळू नका आणि लगेच क्लिनिक किंवा जवळच्या आपत्कालीन सेवेकडे जा.",
+    },
+  },
+  {
+    topic: "checkups",
+    q: { en: "How often should I get my eyes checked?", mr: "डोळ्यांची तपासणी किती वेळा करावी?" },
+    a: {
+      en: "It depends on your age, health and spectacle power, so ask the doctor how often you should come. Regular checks matter more after the age of 40, or if you have diabetes, high blood pressure or a family history of glaucoma. If your vision changes, do not wait for the next routine check.",
+      mr: "हे तुमचे वय, आरोग्य व चष्म्याच्या नंबरवर अवलंबून असते, त्यामुळे तपासणी किती वेळा करावी हे डॉक्टरांना विचारा. चाळिशीनंतर, तसेच मधुमेह, उच्च रक्तदाब किंवा कुटुंबात काचबिंदूचा इतिहास असल्यास नियमित तपासणी अधिक महत्त्वाची असते. दृष्टीत बदल जाणवल्यास पुढच्या नियमित तपासणीची वाट पाहू नका.",
+    },
+  },
+  {
+    topic: "conditions",
+    q: { en: "I have diabetes but see clearly. Do I still need a retina check-up?", mr: "मला मधुमेह आहे पण स्पष्ट दिसते. तरीही रेटिना तपासणी आवश्यक आहे का?" },
+    a: {
+      en: "Yes. Diabetes can affect the retina before you notice any change in vision. A retina check-up is usually advised at least once a year, or more often if the doctor finds changes. Keeping your blood sugar and blood pressure under control also helps protect your eyes.",
+      mr: "हो. दृष्टीत बदल जाणवण्यापूर्वीच मधुमेहामुळे डोळ्याच्या पडद्यावर परिणाम होऊ शकतो. साधारणपणे वर्षातून किमान एकदा रेटिना तपासणीचा सल्ला दिला जातो आणि बदल आढळल्यास ती अधिक वेळा करावी लागू शकते. रक्तातील साखर व रक्तदाब नियंत्रणात ठेवल्यानेही डोळ्यांचे संरक्षण होण्यास मदत होते.",
+    },
+  },
+  {
+    topic: "cataract",
+    q: { en: "Is cataract surgery painful?", mr: "मोतीबिंदूची शस्त्रक्रिया वेदनादायक असते का?" },
+    a: {
+      en: "The eye is usually numbed with drops or an injection, so most people feel little or no pain, though you may notice some pressure or bright light. Mild irritation for a few days afterwards is common. If you have increasing pain, redness or a drop in vision after surgery, contact the doctor immediately.",
+      mr: "सहसा थेंब किंवा इंजेक्शनने डोळा बधिर केला जातो, त्यामुळे बहुतेकांना वेदना होत नाहीत किंवा अगदी कमी होतात; थोडा दाब किंवा तीव्र प्रकाश जाणवू शकतो. नंतर काही दिवस थोडे खुपल्यासारखे वाटणे सामान्य आहे. शस्त्रक्रियेनंतर वेदना किंवा लालसरपणा वाढल्यास किंवा दृष्टी कमी झाल्यास लगेच डॉक्टरांशी संपर्क साधा.",
+    },
+  },
+  {
+    topic: "cataract",
+    q: { en: "Will I need spectacles after cataract surgery?", mr: "मोतीबिंदूच्या शस्त्रक्रियेनंतर चष्मा लागतो का?" },
+    a: {
+      en: "Many people still need spectacles for some tasks, most often reading. It depends on the type of lens placed in the eye, your eye's measurements and the health of the retina. The doctor will explain what to expect before surgery.",
+      mr: "अनेकांना काही कामांसाठी, विशेषतः वाचनासाठी, चष्मा लागू शकतो. डोळ्यात बसवलेल्या लेन्सचा प्रकार, डोळ्याची मोजमापे व पडद्याचे आरोग्य यावर हे अवलंबून असते. काय अपेक्षा ठेवावी हे डॉक्टर शस्त्रक्रियेपूर्वी समजावून सांगतील.",
+    },
+  },
+  {
+    topic: "conditions",
+    q: { en: "Does a pterygium (fleshy growth on the eye) always need surgery?", mr: "डोळ्यावर वाढलेल्या मांसासाठी (टेरिजियम) नेहमी शस्त्रक्रिया करावी लागते का?" },
+    a: {
+      en: "No. A small growth that causes no trouble may only need observation, lubricating drops and protection from sun and dust. Surgery may be advised if it keeps causing irritation, grows towards the centre of the cornea or affects vision. It can sometimes grow back, so follow-up visits are important.",
+      mr: "नाही. वाढ लहान असेल व त्रास नसेल तर फक्त देखरेख, डोळे ओलसर ठेवणारे थेंब आणि ऊन व धुळीपासून संरक्षण पुरेसे असू शकते. सतत त्रास होत असल्यास, वाढ बुबुळाच्या मध्यभागाकडे जात असल्यास किंवा दृष्टीवर परिणाम होत असल्यास शस्त्रक्रियेचा सल्ला दिला जाऊ शकतो. काही वेळा मांस पुन्हा वाढू शकते, त्यामुळे पुढील तपासण्या महत्त्वाच्या आहेत.",
+    },
+  },
+  {
+    topic: "conditions",
+    q: { en: "Why does my eye keep watering?", mr: "माझ्या डोळ्यातून सतत पाणी का येते?" },
+    a: {
+      en: "Common causes include allergy, dryness, infection, something stuck in the eye or a blocked tear passage (nasur). The treatment depends on the cause, so have it examined if it continues. Come promptly if there is pain, sticky discharge or swelling near the side of the nose.",
+      mr: "अॅलर्जी, डोळ्यांचा कोरडेपणा, जंतुसंसर्ग, डोळ्यात कचरा अडकणे किंवा अश्रूमार्ग बंद होणे (नासूर) ही सामान्य कारणे आहेत. उपचार कारणानुसार ठरतात, त्यामुळे त्रास सुरू राहिल्यास तपासणी करून घ्या. वेदना, चिकट स्राव किंवा नाकाच्या बाजूला सूज असल्यास लवकर या.",
+    },
+  },
+  {
+    topic: "checkups",
+    q: { en: "Can I sleep or swim with contact lenses on?", mr: "कॉन्टॅक्ट लेन्स घालून झोपता किंवा पोहता येते का?" },
+    a: {
+      en: "It is best not to. Sleeping in lenses or letting water touch them raises the risk of a serious eye infection. Wash and dry your hands before handling lenses, and never rinse them with tap water. If your eye becomes red, painful or blurred, remove the lens and see the doctor immediately.",
+      mr: "शक्यतो नाही. लेन्स घालून झोपल्यास किंवा लेन्सला पाणी लागल्यास डोळ्याला गंभीर जंतुसंसर्ग होण्याचा धोका वाढतो. लेन्स हाताळण्यापूर्वी हात धुवून कोरडे करा आणि लेन्स कधीही नळाच्या पाण्याने धुवू नका. डोळा लाल झाल्यास, दुखल्यास किंवा अंधुक दिसल्यास लेन्स काढा आणि लगेच डॉक्टरांना दाखवा.",
+    },
+  },
+  {
+    topic: "urgent",
+    q: { en: "I suddenly see floating spots or flashes of light. Is it serious?", mr: "अचानक डोळ्यासमोर ठिपके किंवा प्रकाशाचे झोत दिसतात. हे गंभीर आहे का?" },
+    a: {
+      en: "It can be. A few long-standing floaters are often harmless, but a sudden increase in spots, flashes of light or a dark curtain across your vision can be a sign of a retinal tear or detachment. Have your eyes examined the same day.",
+      mr: "असू शकते. बऱ्याच काळापासून दिसणारे थोडे ठिपके अनेकदा निरुपद्रवी असतात. पण अचानक ठिपके वाढणे, प्रकाशाचे झोत दिसणे किंवा दृष्टीसमोर काळा पडदा आल्यासारखे वाटणे हे डोळ्याचा पडदा फाटल्याचे किंवा सरकल्याचे लक्षण असू शकते. त्याच दिवशी डोळ्यांची तपासणी करून घ्या.",
     },
   },
 ];

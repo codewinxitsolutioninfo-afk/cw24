@@ -7,7 +7,7 @@ import { ArrowUpRight, Eye, Smile, MoveHorizontal, MapPin, Phone, Navigation } f
 import { eyeServices } from "@/content/eye";
 import { dentalServices } from "@/content/dental";
 import { facilities, journey } from "@/content/common";
-import { clinics, site, telHref } from "@/lib/site";
+import { clinics, site, telHref, type L } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "@/components/ui/primitives";
 import { SparkleTooth, TrackingIris } from "@/components/ui/Illustrations";
@@ -379,9 +379,28 @@ export function FacilitiesBento() {
 }
 
 /* ------------------------------------------------------------------ */
+// Profile details shown only on the full doctor cards (doctors page).
+const doctorProfiles: Record<"eye" | "dental", { role: L; qualifications: L; college: L; registration: string; alsoOffers: L[] }> = {
+  eye: {
+    role: clinics.eye.role,
+    qualifications: { en: "MBBS, MS", mr: "एमबीबीएस, एमएस" },
+    college: { en: "Government Medical College & Hospital, Aurangabad", mr: "शासकीय वैद्यकीय महाविद्यालय व रुग्णालय, औरंगाबाद" },
+    registration: "76044",
+    alsoOffers: [],
+  },
+  dental: {
+    role: { en: "Dental Surgeon, Cosmetic & Aesthetic Dentist", mr: "दंत चिकित्सक, कॉस्मेटिक व एस्थेटिक डेंटिस्ट" },
+    qualifications: { en: "BDS", mr: "बीडीएस" },
+    college: { en: "Government Dental College & Hospital, Mumbai", mr: "शासकीय दंत महाविद्यालय व रुग्णालय, मुंबई" },
+    registration: "A-7401",
+    alsoOffers: [{ en: "Smile Designing & Aligners", mr: "स्माईल डिझायनिंग व अलाइनर्स" }],
+  },
+};
+
 export function DoctorCard({ dept, detailed = false }: { dept: "eye" | "dental"; detailed?: boolean }) {
   const { t } = useLang();
   const c = clinics[dept];
+  const profile = doctorProfiles[dept];
   const initials = dept === "eye" ? "VK" : "MK";
   const eye = dept === "eye";
   return (
@@ -395,18 +414,25 @@ export function DoctorCard({ dept, detailed = false }: { dept: "eye" | "dental";
           </span>
         </div>
         <div>
-          <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${eye ? "text-gold-300" : "text-gold-600"}`}>{t(c.role)}</p>
+          <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${eye ? "text-gold-300" : "text-gold-600"}`}>{t(detailed ? profile.role : c.role)}</p>
           <h3 className="mt-1 font-display text-2xl font-bold">{t(c.doctor)}</h3>
           <p className={`text-sm ${eye ? "text-white/65" : "text-navy-900/60"}`}>{t(c.name)}</p>
-          {c.qualifications && <p className="mt-1 text-sm">{c.qualifications}</p>}
-          {c.registration && <p className={`text-xs ${eye ? "text-white/55" : "text-navy-900/50"}`}>Reg. No. {c.registration}</p>}
+          {detailed && (
+            <>
+              <p className="mt-2 text-sm font-semibold">{t(profile.qualifications)}</p>
+              <p className={`text-sm ${eye ? "text-white/65" : "text-navy-900/60"}`}>{t(profile.college)}</p>
+              <p className={`mt-1 text-xs ${eye ? "text-white/65" : "text-navy-900/60"}`}>
+                {t({ en: "Reg. No.", mr: "नोंदणी क्र." })} {profile.registration}
+              </p>
+            </>
+          )}
         </div>
       </div>
       {detailed && (
         <ul className="relative mt-6 flex flex-wrap gap-2">
-          {(eye ? eyeServices : dentalServices).map((s) => (
-            <li key={s.id} className={`rounded-full px-3 py-1 text-xs ${eye ? "bg-white/10 ring-1 ring-white/15" : "bg-cream ring-1 ring-gold-300/60"}`}>
-              {t(s.title)}
+          {[...(eye ? eyeServices : dentalServices).map((s) => s.title), ...profile.alsoOffers].map((title) => (
+            <li key={title.en} className={`rounded-full px-3 py-1 text-xs ${eye ? "bg-white/10 ring-1 ring-white/15" : "bg-cream ring-1 ring-gold-300/60"}`}>
+              {t(title)}
             </li>
           ))}
         </ul>

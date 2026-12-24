@@ -54,13 +54,14 @@ export function SectionHeading({
   );
 }
 
-export function PageHero({ eyebrow, title, subtitle, crumb, children }: { eyebrow: L; title: L; subtitle: L; crumb: L; children?: ReactNode }) {
+export function PageHero({ eyebrow, title, subtitle, crumb, backdrop, children }: { eyebrow: L; title: L; subtitle: L; crumb: L; backdrop?: ReactNode; children?: ReactNode }) {
   const { t } = useLang();
   return (
     <section className="relative overflow-hidden bg-navy-950 pb-20 pt-36 text-white sm:pt-44">
       <div aria-hidden className="absolute inset-0 bg-grid" />
       <div aria-hidden className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-iris/25 blur-3xl" />
       <div aria-hidden className="absolute -bottom-40 -left-20 h-[26rem] w-[26rem] rounded-full bg-gold-500/20 blur-3xl" />
+      {backdrop}
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-white/60">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHero, CtaBand } from "@/components/ui/primitives";
 import { EyeFaq, EyeMap, EyeServicesSection, OpticalMedical, SymptomNavigator } from "@/components/eye/EyeSections";
 import { EyeHeroVisual } from "@/components/eye/EyeHeroVisual";
+import { FloatingIcons } from "@/components/ui/FloatingIcons";
 import JsonLd from "@/components/ui/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMeta } from "@/lib/seo";
 import { eyeFaqs } from "@/content/eye";
@@ -19,6 +20,7 @@ export default function EyeCarePage() {
     <>
       <JsonLd data={[breadcrumbJsonLd([{ name: "Eye Care", path: "/eye-care" }]), faqJsonLd(eyeFaqs)]} />
       <PageHero
+        backdrop={<FloatingIcons kind="eye" layout="hero" dark />}
         crumb={{ en: "Eye Care", mr: "नेत्र उपचार" }}
         eyebrow={{ en: "Tejal Netralaya · Dr. Vishwanath Kendre", mr: "तेजल नेत्रालय · डॉ. विश्वनाथ केंद्रे" }}
         title={{ en: "See the world clearly again", mr: "जग पुन्हा स्पष्ट पहा" }}
