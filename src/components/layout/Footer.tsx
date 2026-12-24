@@ -8,12 +8,6 @@ import { clinics, navLinks, site, telHref } from "@/lib/site";
 import { eyeServices } from "@/content/eye";
 import { useLang } from "@/lib/i18n";
 
-// Footer-only contact details. The rest of the site reads these from "@/lib/site".
-const footerAddress = {
-  en: "Near Kamdar Petrol Pump, Signal Camp Main Road, Gandhi Chauk, Latur",
-  mr: "कामदार पेट्रोल पंपाजवळ, सिग्नल कॅम्प मेन रोड, गांधी चौक, लातूर",
-};
-const footerEyeMobile = "9404597240";
 // Footer-only dental list. Each entry links to its section on the dental page, or to the page itself.
 const footerDentalServices = [
   { href: "/dental-care#root-canal", label: { en: "Root Canal with Rotary Instruments", mr: "रोटरी इन्स्ट्रुमेंट्सद्वारे रूट कॅनल" } },
@@ -51,14 +45,14 @@ export default function Footer() {
             </div>
             <p className="mt-6 max-w-sm text-sm leading-relaxed">
               {t({
-                en: "Tejal Netralaya eye clinic and a multispeciality dental clinic, side by side at Ganj Golai, Latur.",
-                mr: "तेजल नेत्रालय व मल्टिस्पेशालिटी डेंटल क्लिनिक, गंज गोलाई, लातूर येथे एकाच ठिकाणी.",
+                en: "Tejal Netralaya eye clinic and a multispeciality dental clinic, side by side at Gandhi Chauk, Latur.",
+                mr: "तेजल नेत्रालय व मल्टिस्पेशालिटी डेंटल क्लिनिक, गांधी चौक, लातूर येथे एकाच ठिकाणी.",
               })}
             </p>
             <div className="mt-6 space-y-3 text-sm">
               <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex gap-3 hover:text-gold-300">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
-                {t(footerAddress)}
+                {t(site.address.full)}
               </a>
               <p className="flex gap-3">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
@@ -105,8 +99,8 @@ export default function Footer() {
               <a href={telHref(clinics.eye.landline)} className="flex items-center gap-2 hover:text-gold-300">
                 <Phone className="h-3.5 w-3.5 text-gold-400" /> {clinics.eye.landline}
               </a>
-              <a href={telHref(footerEyeMobile)} className="flex items-center gap-2 hover:text-gold-300">
-                <Phone className="h-3.5 w-3.5 text-gold-400" /> {footerEyeMobile}
+              <a href={telHref(clinics.eye.mobile)} className="flex items-center gap-2 hover:text-gold-300">
+                <Phone className="h-3.5 w-3.5 text-gold-400" /> {clinics.eye.mobile}
               </a>
             </div>
           </div>

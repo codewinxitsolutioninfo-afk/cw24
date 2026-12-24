@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
@@ -10,7 +11,6 @@ import { facilities, journey } from "@/content/common";
 import { clinics, site, telHref, type L } from "@/lib/site";
 import { useLang } from "@/lib/i18n";
 import { Reveal, SectionHeading } from "@/components/ui/primitives";
-import { SparkleTooth, TrackingIris } from "@/components/ui/Illustrations";
 
 /* ------------------------------------------------------------------ */
 export function ServiceMarquee() {
@@ -82,7 +82,7 @@ export function SplitClinics() {
       />
       <div
         ref={ref}
-        className="relative mx-auto hidden h-[560px] max-w-6xl cursor-ew-resize select-none overflow-hidden rounded-[2.5rem] shadow-[0_40px_100px_-50px_rgba(10,26,63,0.6)] md:block"
+        className="relative mx-auto hidden h-[720px] max-w-6xl cursor-ew-resize select-none overflow-hidden rounded-[2.5rem] shadow-[0_40px_100px_-50px_rgba(10,26,63,0.6)] md:block lg:h-[560px]"
         onPointerMove={(e) => e.buttons === 1 && move(e.clientX)}
         onPointerDown={(e) => move(e.clientX)}
         onTouchMove={(e) => move(e.touches[0].clientX)}
@@ -91,7 +91,10 @@ export function SplitClinics() {
         <div className="absolute inset-0 bg-gradient-to-br from-gold-50 via-cream to-gold-100">
           <div aria-hidden className="absolute inset-0 bg-grid-dark" />
           <div className="relative ml-auto flex h-full w-1/2 flex-col items-end justify-center p-14 text-right">
-            <SparkleTooth size={130} className="mb-4" />
+            {/* file on disk: public/images/teeth implant.jpeg; scaled up to trim its white margin, multiply hides its white background */}
+            <div className="relative mb-4 h-[140px] shrink-0 w-[140px] overflow-hidden mix-blend-multiply">
+              <Image src="/images/teeth%20implant.jpeg" alt="" fill sizes="203px" draggable={false} className="scale-[1.45] object-cover" />
+            </div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{t(clinics.dental.name)}</p>
             <h3 className="mt-2 font-display text-3xl font-bold text-navy-900 sm:text-4xl">{t(clinics.dental.doctor)}</h3>
             <ul className="mt-5 flex max-w-md flex-wrap justify-end gap-2">
@@ -112,7 +115,8 @@ export function SplitClinics() {
           <div aria-hidden className="absolute inset-0 bg-grid" />
           <div aria-hidden className="absolute -left-20 -top-20 h-80 w-80 rounded-full bg-iris/30 blur-3xl" />
           <div className="relative flex h-full w-1/2 flex-col justify-center p-14">
-            <TrackingIris size={170} className="mb-4" />
+            {/* file on disk: public/images/I.png (capital I) */}
+            <Image src="/images/I.png" alt="" width={1713} height={918} sizes="210px" draggable={false} className="mb-4 h-auto w-[210px] rounded-2xl" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t(clinics.eye.name)}</p>
             <h3 className="mt-2 font-display text-3xl font-bold sm:text-4xl">{t(clinics.eye.doctor)}</h3>
             <ul className="mt-5 flex max-w-md flex-wrap gap-2">
@@ -145,7 +149,7 @@ export function SplitClinics() {
       </div>
       <div className="mx-auto grid max-w-xl gap-4 md:hidden">
         <div className="relative overflow-hidden rounded-[2rem] bg-navy-950 p-7 text-white">
-          <TrackingIris size={140} className="mb-3" />
+          <Image src="/images/I.png" alt="" width={1713} height={918} sizes="180px" className="mb-3 h-auto w-[180px] rounded-2xl" />
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">{t(clinics.eye.name)}</p>
           <h3 className="mt-1 font-display text-2xl font-bold">{t(clinics.eye.doctor)}</h3>
           <Link href="/eye-care" className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-gold-400 px-4 py-2 text-sm font-semibold text-navy-950">
@@ -153,7 +157,9 @@ export function SplitClinics() {
           </Link>
         </div>
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-gold-50 to-gold-100 p-7">
-          <SparkleTooth size={90} className="mb-3" />
+          <div className="relative mb-3 h-[96px] w-[96px] overflow-hidden mix-blend-multiply">
+            <Image src="/images/teeth%20implant.jpeg" alt="" fill sizes="139px" draggable={false} className="scale-[1.45] object-cover" />
+          </div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{t(clinics.dental.name)}</p>
           <h3 className="mt-1 font-display text-2xl font-bold text-navy-900">{t(clinics.dental.doctor)}</h3>
           <Link href="/dental-care" className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white">
@@ -483,7 +489,7 @@ export function VisitSection() {
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[2.5rem] bg-white shadow-[0_40px_100px_-50px_rgba(10,26,63,0.5)] ring-1 ring-navy-900/5 lg:grid-cols-5">
         <div className="relative p-8 sm:p-12 lg:col-span-2">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">{t({ en: "Visit us", mr: "आम्हाला भेट द्या" })}</span>
-          <h2 className="mt-3 font-display text-3xl font-bold text-navy-900 sm:text-4xl">{t({ en: "Find us at Ganj Golai", mr: "गंज गोलाई येथे भेटा" })}</h2>
+          <h2 className="mt-3 font-display text-3xl font-bold text-navy-900 sm:text-4xl">{t({ en: "Find us at Gandhi Chauk", mr: "गांधी चौक येथे भेटा" })}</h2>
           <p className="mt-5 flex gap-3 text-navy-900/70">
             <MapPin className="mt-1 h-5 w-5 shrink-0 text-gold-500" />
             {t(site.address.full)}

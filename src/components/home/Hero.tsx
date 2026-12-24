@@ -116,7 +116,7 @@ export default function Hero() {
             className="inline-flex flex-wrap items-center gap-2 rounded-full bg-white/5 py-1.5 pl-1.5 pr-4 text-xs ring-1 ring-white/15"
           >
             <span className="rounded-full bg-gradient-to-r from-gold-300 to-gold-500 px-2.5 py-0.5 font-semibold text-navy-950">
-              {t({ en: "Ganj Golai, Latur", mr: "गंज गोलाई, लातूर" })}
+              {t({ en: "Gandhi Chauk, Latur", mr: "गांधी चौक, लातूर" })}
             </span>
             <span className="text-white/75">{t({ en: "Tejal Netralaya · Multispeciality Dental", mr: "तेजल नेत्रालय · मल्टिस्पेशालिटी डेंटल" })}</span>
           </motion.div>

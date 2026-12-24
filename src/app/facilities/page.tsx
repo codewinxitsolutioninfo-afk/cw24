@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Facilities at Kendre's Eye & Dental Clinic, Latur: air-conditioned operation theatre, computerised eye testing, contact lens clinic, optical shop, medical shop, rotary endodontics with apex locator and ultrasonic scaling.",
   path: "/facilities",
-  keywords: ["eye operation theatre Latur", "optical shop Ganj Golai", "medical shop Latur clinic"],
+  keywords: ["eye operation theatre Latur", "optical shop Gandhi Chauk", "medical shop Latur clinic"],
 });
 
 export default function FacilitiesPage() {

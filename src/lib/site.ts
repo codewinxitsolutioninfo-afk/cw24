@@ -14,21 +14,26 @@ export const site = {
   shortName: "Kendre's Clinic",
   tagline: { en: "Clear Vision, Confident Smile", mr: "स्पष्ट दृष्टी, आत्मविश्वासपूर्ण हास्य" } as L,
   description:
-    "Kendre's Eye & Dental Clinic, Ganj Golai, Latur. Tejal Netralaya eye clinic by Dr. Vishwanath Kendre (eye specialist) and a multispeciality dental clinic by Dr. Meenakshi Kendre, under one roof.",
+    "Kendre's Eye & Dental Clinic, Gandhi Chauk, Latur. Tejal Netralaya eye clinic by Dr. Vishwanath Kendre (eye specialist) and a multispeciality dental clinic by Dr. Meenakshi Kendre, under one roof.",
   address: {
-    street: "Ganj Golai",
+    street: "1st Floor, Above Titan Showroom, Near Kamdar Petrol Pump, Signal Camp Main Road, Gandhi Chauk",
     locality: "Latur",
     region: "Maharashtra",
     postalCode: "413512",
     country: "IN",
-    full: { en: "Ganj Golai, Latur, Maharashtra 413512", mr: "गंज गोलाई, लातूर, महाराष्ट्र ४१३५१२" } as L,
+    full: {
+      en: "1st Floor, Above Titan Showroom, Near Kamdar Petrol Pump, Signal Camp Main Road, Gandhi Chauk, Latur 413512",
+      mr: "पहिला मजला, टायटन शोरूमच्या वर, कामदार पेट्रोल पंपाजवळ, सिग्नल कॅम्प मेन रोड, गांधी चौक, लातूर ४१३५१२",
+    } as L,
   },
-  mapsQuery: "Kendre Eye and Dental Clinic, Ganj Golai, Latur, Maharashtra",
+  // Exact spot of the clinic (above the Titan World showroom), as "latitude,longitude".
+  mapsLocation: "18.398981,76.5753561",
+  // Opens Google Maps with directions to the clinic.
   get mapsUrl() {
-    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapsQuery)}`;
+    return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(this.mapsLocation)}`;
   },
   get mapsEmbed() {
-    return `https://maps.google.com/maps?q=${encodeURIComponent(this.mapsQuery)}&z=16&output=embed`;
+    return `https://maps.google.com/maps?q=${encodeURIComponent(this.mapsLocation)}&z=17&output=embed`;
   },
   // Timings were not available from public sources. Leave empty to show "Call to confirm timings".
   hours: [] as { days: L; time: string }[],
@@ -44,8 +49,8 @@ export const clinics = {
     doctor: { en: "Dr. Vishwanath Kendre", mr: "डॉ. विश्वनाथ केंद्रे" } as L,
     role: { en: "Eye Specialist", mr: "नेत्र तज्ञ" } as L,
     landline: "02382-242477",
-    mobile: "9422658657",
-    whatsapp: "919422658657",
+    mobile: "9404597240",
+    whatsapp: "919404597240",
     // NMC: add the doctor's verified qualifications and State Medical Council registration number here.
     qualifications: "",
     registration: "",

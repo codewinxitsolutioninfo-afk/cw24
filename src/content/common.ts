@@ -69,8 +69,8 @@ export const facilities: { icon: LucideIcon; title: L; text: L; dept: "eye" | "d
     icon: Building2,
     title: { en: "Two Clinics, One Address", mr: "दोन दवाखाने, एकच पत्ता" },
     text: {
-      en: "Eye and dental care at Ganj Golai, Latur, so families can plan visits together.",
-      mr: "गंज गोलाई, लातूर येथे डोळे व दात यांचे उपचार एकाच ठिकाणी, त्यामुळे कुटुंबाच्या भेटी एकत्र नियोजित करता येतात.",
+      en: "Eye and dental care at Gandhi Chauk, Latur, so families can plan visits together.",
+      mr: "गांधी चौक, लातूर येथे डोळे व दात यांचे उपचार एकाच ठिकाणी, त्यामुळे कुटुंबाच्या भेटी एकत्र नियोजित करता येतात.",
     },
     dept: "both",
     size: "md",
@@ -104,15 +104,15 @@ export const homeFaqs: { q: L; a: L }[] = [
   {
     q: { en: "Are the eye and dental clinics at the same place?", mr: "डोळ्यांचा व दातांचा दवाखाना एकाच ठिकाणी आहे का?" },
     a: {
-      en: "Yes. Tejal Netralaya (eye clinic) and the multispeciality dental clinic are both at Ganj Golai, Latur.",
-      mr: "हो. तेजल नेत्रालय (डोळ्यांचा दवाखाना) व मल्टिस्पेशालिटी डेंटल क्लिनिक दोन्ही गंज गोलाई, लातूर येथे आहेत.",
+      en: "Yes. Tejal Netralaya (eye clinic) and the multispeciality dental clinic are both at Gandhi Chauk, Latur.",
+      mr: "हो. तेजल नेत्रालय (डोळ्यांचा दवाखाना) व मल्टिस्पेशालिटी डेंटल क्लिनिक दोन्ही गांधी चौक, लातूर येथे आहेत.",
     },
   },
   {
     q: { en: "How do I book an appointment?", mr: "अपॉइंटमेंट कशी घ्यावी?" },
     a: {
-      en: "Call or WhatsApp the respective clinic using the buttons on this website. For the eye clinic call 02382-242477 or 9422658657; for the dental clinic call 9404597239.",
-      mr: "या वेबसाइटवरील बटणांद्वारे संबंधित दवाखान्याला फोन किंवा व्हॉट्सअॅप करा. डोळ्यांसाठी ०२३८२-२४२४७७ किंवा ९४२२६५८६५७; दातांसाठी ९४०४५९७२३९.",
+      en: "Call or WhatsApp the respective clinic using the buttons on this website. For the eye clinic call 02382-242477 or 9404597240; for the dental clinic call 9404597239.",
+      mr: "या वेबसाइटवरील बटणांद्वारे संबंधित दवाखान्याला फोन किंवा व्हॉट्सअॅप करा. डोळ्यांसाठी ०२३८२-२४२४७७ किंवा ९४०४५९७२४०; दातांसाठी ९४०४५९७२३९.",
     },
   },
   {

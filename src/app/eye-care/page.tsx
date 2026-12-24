@@ -10,7 +10,7 @@ import { eyeFaqs } from "@/content/eye";
 export const metadata: Metadata = pageMeta({
   title: "Eye Clinic in Latur – Tejal Netralaya, Dr. Vishwanath Kendre",
   description:
-    "Tejal Netralaya, Ganj Golai, Latur: computerised eye testing, contact lens clinic, cataract surgery, nasur (lacrimal sac) treatment, pterygium surgery, squint care, eye injury care and retina check-up, with an air-conditioned operation theatre.",
+    "Tejal Netralaya, Gandhi Chauk, Latur: computerised eye testing, contact lens clinic, cataract surgery, nasur (lacrimal sac) treatment, pterygium surgery, squint care, eye injury care and retina check-up, with an air-conditioned operation theatre.",
   path: "/eye-care",
   keywords: ["cataract surgery Latur", "eye specialist Latur", "squint treatment Latur", "retina check up Latur", "मोतीबिंदू शस्त्रक्रिया लातूर"],
 });

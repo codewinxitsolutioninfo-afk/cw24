@@ -7,7 +7,7 @@ import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "Our Doctors – Dr. Vishwanath Kendre & Dr. Meenakshi Kendre",
   description:
-    "Meet Dr. Vishwanath Kendre, eye specialist at Tejal Netralaya, and Dr. Meenakshi Kendre of the multispeciality dental clinic at Ganj Golai, Latur.",
+    "Meet Dr. Vishwanath Kendre, eye specialist at Tejal Netralaya, and Dr. Meenakshi Kendre of the multispeciality dental clinic at Gandhi Chauk, Latur.",
   path: "/doctors",
   keywords: ["Dr Vishwanath Kendre eye specialist", "Dr Meenakshi Kendre dentist", "डॉ. विश्वनाथ केंद्रे", "डॉ. मीनाक्षी केंद्रे"],
 });

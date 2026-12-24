@@ -18,7 +18,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "Eye Specialist & Dentist in Ganj Golai, Latur",
+    title: "Eye Specialist & Dentist in Gandhi Chauk, Latur",
     description: site.description,
     path: "/",
   }),

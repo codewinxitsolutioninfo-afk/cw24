@@ -11,7 +11,7 @@ export const baseKeywords = [
   "Tejal Netralaya Latur",
   "Dr Vishwanath Kendre",
   "Dr Meenakshi Kendre",
-  "Ganj Golai Latur clinic",
+  "Gandhi Chauk Latur clinic",
   "डोळ्यांचा दवाखाना लातूर",
   "दातांचा दवाखाना लातूर",
 ];
